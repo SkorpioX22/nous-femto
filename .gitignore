@@ -1,0 +1,28 @@
+# environments
+.venv/
+.hf/
+
+# llama.cpp build
+.llama.cpp/
+
+# training artifacts (large, regenerable)
+train/runs/
+train/merged-femto/
+train/lora-femto/
+
+# datasets (large; generators included, raw public data re-fetchable)
+data/raw/
+data/processed/
+
+# weights (>100MB - ship via GitHub Release instead)
+*.gguf
+*.safetensors
+*.bin
+
+# unsloth runtime cache
+unsloth_compiled_cache/
+
+# logs / os
+*.log
+__pycache__/
+.DS_Store

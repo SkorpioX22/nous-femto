@@ -1,0 +1,42 @@
+{
+  "model": "train/merged-femto",
+  "lora": null,
+  "results": {
+    "opencode": {
+      "n": 60,
+      "exact_match": 0.0,
+      "json_valid": null,
+      "avg_output_tokens": 200.5
+    },
+    "tool": {
+      "n": 60,
+      "exact_match": 0.0,
+      "json_valid": 0.983,
+      "avg_output_tokens": 25.5
+    },
+    "note": {
+      "n": 29,
+      "exact_match": 0.586,
+      "json_valid": null,
+      "avg_output_tokens": 12.1
+    },
+    "identity": {
+      "n": 47,
+      "exact_match": 0.532,
+      "json_valid": null,
+      "avg_output_tokens": 10.3
+    },
+    "shell": {
+      "n": 50,
+      "exact_match": 0.78,
+      "json_valid": null,
+      "avg_output_tokens": 10.2
+    },
+    "fix": {
+      "n": 12,
+      "exact_match": 0.75,
+      "json_valid": null,
+      "avg_output_tokens": 18.8
+    }
+  }
+}

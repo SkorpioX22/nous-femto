@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "lora": null,
+  "results": {
+    "opencode": {
+      "n": 60,
+      "exact_match": 0.0,
+      "json_valid": null,
+      "avg_output_tokens": 115.8
+    },
+    "note": {
+      "n": 26,
+      "exact_match": 0.0,
+      "json_valid": null,
+      "avg_output_tokens": 130.2
+    },
+    "shell": {
+      "n": 49,
+      "exact_match": 0.0,
+      "json_valid": null,
+      "avg_output_tokens": 36.1
+    },
+    "tool": {
+      "n": 60,
+      "exact_match": 0.0,
+      "json_valid": 0.017,
+      "avg_output_tokens": 42.3
+    },
+    "fix": {
+      "n": 16,
+      "exact_match": 0.0,
+      "json_valid": null,
+      "avg_output_tokens": 101.7
+    }
+  }
+}
