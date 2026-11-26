@@ -10,13 +10,50 @@ A 1.5B-parameter compact code model fine-tuned to work as a sidecar agent beside
 
 Base model: `Qwen/Qwen2.5-Coder-1.5B-Instruct` (Apache 2.0), QLoRA fine-tuned on 20,406 task-specific examples across 5 epochs.
 
-## Quickstart
+## Installation
+
+**Prerequisite:** [Ollama](https://ollama.com/download) installed and running.
+
+### Option A — one-liner
+
+Windows (PowerShell):
 
 ```powershell
-cd deploy
+iwr https://raw.githubusercontent.com/SkorpioX22/nous-femto/main/deploy/install.ps1 -usebasicparsing -out install.ps1; .\install.ps1
+```
+
+Linux / macOS / WSL:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SkorpioX22/nous-femto/main/deploy/install.sh | bash
+```
+
+The script downloads the model, fetches the Modelfile, and imports it. Then:
+
+```powershell
+ollama run nous-femto
+```
+
+### Option B — manual
+
+1. Download **[`nous-femto-q4_k_m.gguf`](https://github.com/SkorpioX22/nous-femto/releases/download/v1.0/nous-femto-q4_k_m.gguf)** (941 MB) from the [v1.0 release](https://github.com/SkorpioX22/nous-femto/releases/tag/v1.0).
+2. Download the **[Modelfile](https://raw.githubusercontent.com/SkorpioX22/nous-femto/main/deploy/Modelfile)** (also attached to the release).
+3. Put both files in the same folder — filenames must stay exactly `Modelfile` and `nous-femto-q4_k_m.gguf`.
+4. Import and run:
+
+```powershell
+cd path\to\folder
 ollama create nous-femto -f Modelfile
 ollama run nous-femto
 ```
+
+### Verify
+
+```powershell
+ollama show nous-femto
+```
+
+A **System** section must be present with the Intellinova line. Identity recognition breaks without it — this is the most common install mistake.
 
 ```
 >>> Shell command for: find files modified in last 24h
@@ -26,7 +63,7 @@ find . -type f -mtime -1
 {"action":"shell","args":{"command":"pytest -q"}}
 ```
 
-Artifacts: `deploy/nous-femto-q4_k_m.gguf` (941 MB, Q4_K_M) · `deploy/Modelfile` · `deploy/AGENT.md` (delegation contract for the orchestrating model).
+Also in the repo: [`deploy/AGENT.md`](deploy/AGENT.md) — delegation contract for the orchestrating model (prompt formats, validation, fallback rules).
 
 ---
 
